@@ -8,8 +8,8 @@
     "jobs"
   ],
   "permissions": [],
-  "source": "https://github.com/caichangqing1120/dbx-plugin-xxl-job/tree/v0.2.2",
+  "source": "https://github.com/caichangqing1120/dbx-plugin-xxl-job/tree/v0.2.3",
   "homepage": "https://github.com/caichangqing1120/dbx-plugin-xxl-job",
   "license": "MIT",
-  "releaseNotes": "0.2.2 is the first Store update since 0.1.1. It exposes 13 lifecycle-bound MCP tools over the existing XXL-JOB Admin API: read (xxljob_info, xxljob_groups, xxljob_jobs, xxljob_jobs_by_group, xxljob_logs, xxljob_log_content), write (xxljob_start, xxljob_stop) and full-access administration (xxljob_trigger, xxljob_save_job, xxljob_remove_job, xxljob_save_group, xxljob_remove_group), keeping the existing confirmation and read-only guards; manifest permissions remain empty and upgrading grants no access. It also corrects the author release metadata so DBX Store can import the release, and removes the unsupported mcpTools field. UI behavior is unchanged. A matching updated DBX Desktop and standalone MCP are required."
+  "releaseNotes": "0.2.3 explains how to delete saved connections in the DBX sidebar before uninstalling the plugin. Disconnecting keeps the saved configuration. Deleting a connection leaves XXL-JOB tasks and executors intact. MCP tools and permissions are unchanged."
 }

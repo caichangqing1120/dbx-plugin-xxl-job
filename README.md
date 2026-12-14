@@ -4,11 +4,13 @@ DBX workbench for official XXL-JOB Admin. Provides separate `2.3.x` and `3.4.x` 
 
 This is a separate public plugin (`io.github.caichangqing1120.xxljob`), not the internal plugin. It does not require direct database access or modify the XXL-JOB server.
 
-Current plugin version: `0.2.2`.
+Current plugin version: `0.2.3`.
+
+[0.2.3](docs/releases/v0.2.3.md) explains how to [delete saved connections before uninstalling](#delete-a-connection-or-uninstall).
 
 ## 0.2.2 Store Update And CI Provenance
 
-This is the first Store update since **0.1.1**. Neither **0.2.0** nor **0.2.1**
+Version **0.2.2** was the first Store update candidate since **0.1.1**. Neither **0.2.0** nor **0.2.1**
 entered the Store, so the change is the 13-tool lifecycle-bound MCP bridge over the
 existing XXL-JOB Admin API, not only a metadata fix. Read tools are `xxljob_info`,
 `xxljob_groups`, `xxljob_jobs`, `xxljob_jobs_by_group`, `xxljob_logs` and
@@ -24,8 +26,7 @@ The release also corrects the author metadata envelope and removes the unsupport
 [`v0.2.2`](https://github.com/caichangqing1120/dbx-plugin-xxl-job/tree/v0.2.2).
 Clean CI using the official reusable workflow and mandatory full VCS provenance
 verification by the release helper must precede publication and Store resubmission.
-Those gates are pending; these source changes do not establish a successful CI run,
-verified release bytes or Store signing. See [0.2.2 notes](docs/releases/v0.2.2.md).
+See the [0.2.2 release](https://github.com/caichangqing1120/dbx-plugin-xxl-job/releases/tag/v0.2.2) and [0.2.2 notes](docs/releases/v0.2.2.md).
 Earlier versioned notes, validation receipts, tags and assets remain unchanged.
 
 ## Connect
@@ -58,10 +59,10 @@ npm run build
 go -C backend test -race ./...
 go -C backend vet ./...
 npm exec --yes --package=@dbx-app/plugin-cli@0.1.9 -- npm run package:all
-go run scripts/verify-package.go dist/io.github.caichangqing1120.xxljob-0.2.2-darwin-arm64.dbxp --handshake
+go run scripts/verify-package.go dist/io.github.caichangqing1120.xxljob-0.2.3-darwin-arm64.dbxp --handshake
 ```
 
-`package:all` builds independent native sidecars for macOS, Windows and Linux, both ARM64 and x64. It emits six unsigned `.dbxp` candidates, their `.artifact.json` metadata, `SHA256SUMS-v0.2.2.txt` and `release-candidates.json`. Cross-platform packages are architecture and checksum checked, not claimed as tested in a DBX desktop on every OS. These unsigned packages are review candidates: normal marketplace installation requires DBX Store review and signing.
+`package:all` builds independent native sidecars for macOS, Windows and Linux, both ARM64 and x64. It emits six unsigned `.dbxp` candidates, their `.artifact.json` metadata, `SHA256SUMS-v0.2.3.txt` and `release-candidates.json`. Cross-platform packages are architecture and checksum checked, not claimed as tested in a DBX desktop on every OS. These unsigned packages are review candidates: normal marketplace installation requires DBX Store review and signing.
 
 Local fixture testing uses synthetic data only (`node scripts/fixture-server.mjs`); no real Admin instance or production task was used. Do not enter a real password into the development host because `.dbx-dev` stores its fixture credentials in plaintext.
 
