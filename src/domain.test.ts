@@ -3,9 +3,16 @@ import { readFileSync } from 'node:fs';
 import { jobStatus, jobForm, groupForm, newJob, validateJob, validateGroup, advanceLog, triggerMillis, filterTime } from './domain';
 
 describe('official 2.3.0 domain contracts', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  const provider = manifest.contributions.find((contribution: { type: string }) => contribution.type === 'connection-provider');
+
+  it('points Plugin Center users to the host delete action before uninstall', () => {
+    expect(provider.description).toContain('连接树');
+    expect(provider.description).toContain('删除连接');
+    expect(provider.description).toContain('卸载');
+  });
   it('uses one required host/port pair without a duplicate service address', () => {
-    const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
-    const fields = manifest.contributions.find((c: { type: string }) => c.type === 'connection-provider').fields;
+    const fields = provider.fields;
     expect(fields.filter((f: { required?: boolean }) => f.required).map((f: { binding: string }) => f.binding)).toEqual(['host', 'port', 'username', 'password']);
     expect(fields.find((f: { binding: string }) => f.binding === 'port').default).toBe(8080);
     expect(fields.find((f: { binding: string }) => f.binding === 'password').type).toBe('password');

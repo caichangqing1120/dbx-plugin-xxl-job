@@ -16,6 +16,7 @@
       "type": "connection-provider",
       "id": "io.github.caichangqing1120.xxljob.connection",
       "label": "XXL-JOB 连接",
+      "description": "在 DBX 主窗口的连接树中右键点击目标连接，选择「删除连接」。断开连接会保留配置，卸载前需删除本插件的所有已保存连接。",
       "icon": "assets/plugin.svg",
       "database_type": "xxl-job-dbx-plugin",
       "fields": [

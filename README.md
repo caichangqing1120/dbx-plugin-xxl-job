@@ -41,6 +41,12 @@ The plugin authenticates to the selected Admin version and keeps the session coo
 
 The version profiles differ: `2.3.x` uses `/login`, legacy flat pagination and singular `id`; `3.4.x` uses `/auth/doLogin`, `Response<PageModel>` and `ids[]` for some writes. The plugin never probes a write endpoint to infer a version. An unsupported version is rejected before login. Version selection is not a guarantee for forks or untested deployments.
 
+## Delete a connection or uninstall
+
+In the DBX main window, right-click the saved connection in the sidebar connection tree and choose **Delete Connection** (删除连接). Check the name before confirming. This removes the saved DBX configuration and leaves XXL-JOB tasks and executors intact. Disconnecting keeps the configuration.
+
+If uninstall is blocked, remove each connection listed in the warning, then retry **Uninstall** in Plugin Center. If DBX offers **Delete connections and uninstall** (删除连接并卸载), review the list first. Confirming deletes all listed configurations.
+
 ## Build and verify
 
 Requires Node.js 22+, Go 1.22+ and `@dbx-app/plugin-cli@0.1.9`.
