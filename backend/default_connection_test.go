@@ -101,6 +101,8 @@ func TestVersionPathsAndCustomPath(t *testing.T) {
 		{"3.4 default", "3.4", "", "/auth/doLogin"},
 		{"2.3 configured", "2.3", "/xxl-job-admin", "/xxl-job-admin/login"},
 		{"3.0 configured", "3.0", "/xxl-job-admin", "/xxl-job-admin/login"},
+		{"3.0 explicit root", "3.0", "/", "/login"},
+		{"3.0 custom", "3.0", "/custom", "/custom/login"},
 		{"3.4 custom", "3.4", "/custom", "/custom/auth/doLogin"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -132,7 +134,10 @@ func TestVersionPathsAndCustomPath(t *testing.T) {
 			}))
 			defer srv.Close()
 			c := manifestConnection(t, srv.URL)
-			c.Config.AdminVersion, c.Config.ContextPath = tc.version, tc.path
+			c.Config.AdminVersion = tc.version
+			if tc.path != "" {
+				c.Config.ContextPath = tc.path
+			}
 			s, err := newSession(c, runtimeEndpoint{})
 			if err != nil {
 				t.Fatal(err)

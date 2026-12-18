@@ -1,6 +1,20 @@
 {
   "name": "XXL-JOB",
-  "description": "Manage official XXL-JOB Admin 2.3.x and 3.4.x jobs, executors and logs in DBX.",
+  "description": "Manage jobs, executors and logs for official XXL-JOB Admin 2.3.x, 3.0.x and 3.4.x in DBX.",
+  "localizations": {
+    "zh-CN": {
+      "name": "XXL-JOB",
+      "description": "在 DBX 中管理官方 XXL-JOB Admin 2.3.x、3.0.x 和 3.4.x 的任务、执行器和日志。"
+    },
+    "zh": {
+      "name": "XXL-JOB",
+      "description": "在 DBX 中管理官方 XXL-JOB Admin 2.3.x、3.0.x 和 3.4.x 的任务、执行器和日志。"
+    },
+    "en": {
+      "name": "XXL-JOB",
+      "description": "Manage jobs, executors and logs for official XXL-JOB Admin 2.3.x, 3.0.x and 3.4.x in DBX."
+    }
+  },
   "icon": "assets/plugin.svg",
   "tags": [
     "xxl-job",
@@ -8,8 +22,8 @@
     "jobs"
   ],
   "permissions": [],
-  "source": "https://github.com/caichangqing1120/dbx-plugin-xxl-job/tree/v0.2.3",
+  "source": "https://github.com/caichangqing1120/dbx-plugin-xxl-job/tree/v0.3.0",
   "homepage": "https://github.com/caichangqing1120/dbx-plugin-xxl-job",
   "license": "MIT",
-  "releaseNotes": "0.2.3 explains how to delete saved connections in the DBX sidebar before uninstalling the plugin. Disconnecting keeps the saved configuration. Deleting a connection leaves XXL-JOB tasks and executors intact. MCP tools and permissions are unchanged."
+  "releaseNotes": "0.3.0 adds an XXL-JOB Admin 3.0.x profile for the official 3.0.0 API. It supplies required list filters to prevent HTTP 400 errors and reads logs by ID. Leave the application path blank for the selected version's default. The workbench now shows the installed plugin version."
 }

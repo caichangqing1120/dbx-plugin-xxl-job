@@ -111,7 +111,7 @@ func TestMCPDiscoveryManifestParityAndNoEffects(t *testing.T) {
 			}
 		}
 	}
-	if found != 1 || manifest.Version != "0.2.3" || version != "0.2.3" {
+	if found != 1 || manifest.Version != "0.3.0" || version != "0.3.0" {
 		t.Fatal("manifest/initialize version or contribution mismatch")
 	}
 	if len(p.sessions) != 0 {
